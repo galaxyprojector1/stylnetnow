@@ -13,7 +13,7 @@ import {
   X
 } from 'lucide-react';
 import { Button } from './UIComponents';
-import { useAuth } from '../App';
+import { useAuth } from '../context/AuthContext';
 
 interface LayoutProps {
   children: React.ReactNode;

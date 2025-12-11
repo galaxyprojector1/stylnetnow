@@ -1,20 +1,91 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# StylNetNow
 
-# Run and deploy your AI Studio app
+Marketplace de leads B2B pour la renovation energetique (PV, PAC, ITE).
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1RW8WM_-T0yUEcmNm-QbuTq2Fo9LnK_32
+- **Achat de leads** : Achetez des leads exclusifs en temps reel
+- **Carte France** : Selectionnez vos departements d'intervention
+- **Wallet prepaye** : Gerez votre solde et transactions
+- **Commandes programmees** : Planifiez vos achats de leads
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- **Frontend** : React 19 + TypeScript + Vite
+- **Styling** : Tailwind CSS (CDN)
+- **Backend** : Supabase (Auth + PostgreSQL)
+- **Charts** : Recharts
+- **Icons** : Lucide React
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Prerequisites
+
+- Node.js 18+
+- Compte Supabase
+
+### Installation
+
+```bash
+npm install
+```
+
+### Configuration
+
+Creer un fichier `.env.local` :
+
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_anon_key
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+L'app sera disponible sur http://localhost:3000
+
+### Build
+
+```bash
+npm run build
+```
+
+## Structure
+
+```
+├── App.tsx                 # Router principal
+├── components/             # Composants React
+│   ├── AuthPages.tsx       # Login/Signup
+│   ├── FranceMapSelector.tsx
+│   ├── Layout.tsx          # Layout dashboard
+│   ├── ProtectedRoute.tsx  # Route authentifiee
+│   └── UIComponents.tsx    # Button, Card, Badge, Input
+├── context/
+│   └── AuthContext.tsx     # Context Supabase Auth
+├── lib/
+│   └── supabase.ts         # Client Supabase + helpers
+├── pages/                  # Pages de l'application
+│   ├── Dashboard.tsx
+│   ├── LandingPage.tsx
+│   ├── Marketplace.tsx
+│   ├── Orders.tsx
+│   └── WalletPage.tsx
+├── types/
+│   └── database.ts         # Types TypeScript Supabase
+├── constants.ts            # Constantes app
+└── index.tsx               # Entry point
+```
+
+## Database Schema (Supabase)
+
+- `mp_customers` : Clients (wallet integre)
+- `mp_leads` : Leads disponibles
+- `mp_transactions` : Historique wallet
+- `mp_purchases` : Achats de leads
+
+## License
+
+Private - All rights reserved
